@@ -1,2 +1,5 @@
 /.quarto/
 .DS_Store
+/.local-build/
+/.local-plan.env
+/.venv/
