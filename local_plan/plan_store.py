@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import os
 import re
+import shutil
 import tempfile
 import threading
 import uuid
@@ -16,6 +17,7 @@ import yaml
 ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]{1,63}$")
 TARGET_KINDS = {"date", "range", "text"}
 MILESTONE_STATUSES = {"planned", "completed"}
+DEFAULT_BACKUP_KEEP = 100
 
 
 class PlanValidationError(ValueError):
@@ -169,8 +171,25 @@ def _validate_milestones(milestones: Any, project_id: str) -> None:
 
 
 class PlanStore:
-    def __init__(self, path: Path):
+    def __init__(
+        self,
+        path: Path,
+        *,
+        backup_dir: Path | None = None,
+        backup_keep: int = DEFAULT_BACKUP_KEEP,
+    ):
         self.path = Path(path)
+        if backup_keep < 1:
+            raise ValueError("backup_keep은 1 이상이어야 합니다.")
+        if backup_dir is None:
+            data_parent = self.path.parent
+            backup_dir = (
+                data_parent.parent / "backups"
+                if data_parent.name == "data"
+                else data_parent / "backups"
+            )
+        self.backup_dir = Path(backup_dir)
+        self.backup_keep = backup_keep
         self._lock = threading.RLock()
 
     def load(self) -> Dict[str, Any]:
@@ -243,6 +262,7 @@ class PlanStore:
         plan["meta"]["updated_at"] = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
         validate_plan(plan)
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._backup_current()
         fd, temp_name = tempfile.mkstemp(prefix=f".{self.path.name}.", suffix=".tmp", dir=str(self.path.parent))
         try:
             with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
@@ -262,3 +282,36 @@ class PlanStore:
             if os.path.exists(temp_name):
                 os.unlink(temp_name)
 
+    def _backup_current(self) -> None:
+        if not self.path.is_file():
+            return
+
+        temp_name = None
+        try:
+            self.backup_dir.mkdir(parents=True, exist_ok=True)
+            timestamp = datetime.now().astimezone().strftime("%Y-%m-%d-%H%M%S-%f")
+            backup_path = self.backup_dir / f"plan-{timestamp}.yaml"
+            fd, temp_name = tempfile.mkstemp(
+                prefix=".plan-backup-", suffix=".tmp", dir=str(self.backup_dir),
+            )
+            with self.path.open("rb") as source, os.fdopen(fd, "wb") as destination:
+                shutil.copyfileobj(source, destination)
+                destination.flush()
+                os.fsync(destination.fileno())
+            os.replace(temp_name, backup_path)
+            temp_name = None
+
+            backups = sorted(
+                self.backup_dir.glob("plan-*.yaml"),
+                key=lambda item: (item.stat().st_mtime_ns, item.name),
+                reverse=True,
+            )
+            for expired in backups[self.backup_keep:]:
+                expired.unlink()
+        except OSError as exc:
+            raise PlanValidationError(
+                "일정 백업을 만들 수 없어 원본 파일을 저장하지 않았습니다."
+            ) from exc
+        finally:
+            if temp_name and os.path.exists(temp_name):
+                os.unlink(temp_name)

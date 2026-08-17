@@ -63,7 +63,47 @@ class PlanStoreTest(unittest.TestCase):
             })
         self.assertEqual(before, self.path.read_bytes())
 
+    def test_backup_contains_previous_version(self):
+        before = self.path.read_bytes()
+        self.store.add_project({
+            "name": "Backup test", "area_id": "research", "status": "planned",
+            "priority": "low", "summary": "", "next_action": "",
+            "milestones": [], "dependencies": [],
+        })
+
+        backups = list((self.path.parent / "backups").glob("plan-*.yaml"))
+        self.assertEqual(len(backups), 1)
+        self.assertEqual(backups[0].read_bytes(), before)
+
+    def test_backup_failure_prevents_write(self):
+        blocked_backup_dir = self.path.parent / "not-a-directory"
+        blocked_backup_dir.write_text("blocked", encoding="utf-8")
+        store = PlanStore(self.path, backup_dir=blocked_backup_dir)
+        before = self.path.read_bytes()
+
+        with self.assertRaisesRegex(PlanValidationError, "백업"):
+            store.add_project({
+                "name": "Must not be saved", "area_id": "research", "status": "planned",
+                "priority": "low", "summary": "", "next_action": "",
+                "milestones": [], "dependencies": [],
+            })
+        self.assertEqual(self.path.read_bytes(), before)
+
+    def test_backup_retention_keeps_latest_versions(self):
+        store = PlanStore(self.path, backup_keep=2)
+        project = store.add_project({
+            "name": "Retention test", "area_id": "research", "status": "planned",
+            "priority": "low", "summary": "", "next_action": "",
+            "milestones": [], "dependencies": [],
+        })
+        project["summary"] = "first update"
+        store.update_project(project["id"], project)
+        project["summary"] = "second update"
+        store.update_project(project["id"], project)
+
+        backups = list((self.path.parent / "backups").glob("plan-*.yaml"))
+        self.assertEqual(len(backups), 2)
+
 
 if __name__ == "__main__":
     unittest.main()
-
