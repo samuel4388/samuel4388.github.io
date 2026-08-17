@@ -5,7 +5,7 @@ PROJECT_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 LOCAL_CONFIG="$PROJECT_ROOT/.local-plan.env"
 
 if [ -z "${PLAN_DATA_PATH:-}" ] && [ -f "$LOCAL_CONFIG" ]; then
-  # This file is local-only and excluded via .git/info/exclude.
+  # This file is local-only and excluded by the repository .gitignore.
   . "$LOCAL_CONFIG"
 fi
 

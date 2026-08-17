@@ -15,6 +15,7 @@ TEXT_SUFFIXES = {
     ".svg", ".txt", ".xml", ".yaml", ".yml",
 }
 LOCAL_MARKERS = ("/api/", "127.0.0.1:8000", "localhost:8000")
+PRIVATE_FILENAMES = {"plan.yaml", ".local-plan.env"}
 PLAN_LINK = re.compile(r"href\s*=\s*['\"]([^'\"]+)['\"]", re.IGNORECASE)
 
 
@@ -66,10 +67,10 @@ def main() -> int:
             continue
         relative = path.relative_to(site)
         lowered_parts = {part.lower() for part in relative.parts}
-        if "local_plan" in lowered_parts:
+        if "local_plan" in lowered_parts or "local_plan" in path.name.lower():
             failures.add("로컬 전용 local_plan 자원이 포함되었습니다")
-        if path.name.lower() == "plan.yaml":
-            failures.add("plan.yaml 파일이 포함되었습니다")
+        if path.name.lower() in PRIVATE_FILENAMES:
+            failures.add("private 일정 설정 또는 데이터 파일이 포함되었습니다")
 
         content = path.read_bytes()
         if hashlib.sha256(content).digest() == plan_digest:
@@ -102,4 +103,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

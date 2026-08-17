@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-EXPECTED_VERSION=1.6.42
+EXPECTED_VERSION=1.9.38
 QUARTO_BIN=${QUARTO_BIN:-"$HOME/.local/share/quarto/$EXPECTED_VERSION/bin/quarto"}
 
 if [ ! -x "$QUARTO_BIN" ]; then

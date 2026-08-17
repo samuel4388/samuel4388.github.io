@@ -3,3 +3,7 @@
 /.local-build/
 /.local-plan.env
 /.venv/
+
+**/*.quarto_ipynb
+__pycache__/
+*.py[cod]
