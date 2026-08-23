@@ -31,7 +31,7 @@ def expected_documents(project_root: Path) -> list[Path]:
     return sorted(documents)
 
 
-def resolves(site: Path, page: Path, url: str, allow_local_plan: bool) -> bool:
+def resolves(site: Path, page: Path, url: str) -> bool:
     parsed = urlsplit(url)
     if parsed.scheme or parsed.netloc or not parsed.path:
         return True
@@ -41,8 +41,6 @@ def resolves(site: Path, page: Path, url: str, allow_local_plan: bool) -> bool:
         relative = candidate.resolve().relative_to(site.resolve())
     except ValueError:
         return False
-    if allow_local_plan and relative.parts and relative.parts[0] in {"plan", "api"}:
-        return True
     possibilities = [candidate]
     if path.endswith("/"):
         possibilities.append(candidate / "index.html")
@@ -56,7 +54,6 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Quarto 문서와 내부 링크/자원 검사")
     parser.add_argument("--site", type=Path, required=True)
     parser.add_argument("--project", type=Path, required=True)
-    parser.add_argument("--allow-local-plan", action="store_true")
     args = parser.parse_args()
 
     site = args.site.resolve(strict=True)
@@ -71,7 +68,7 @@ def main() -> int:
         parser_instance.feed(page.read_text(encoding="utf-8"))
         for _kind, url in parser_instance.urls:
             checked += 1
-            if not resolves(site, page, url, args.allow_local_plan):
+            if not resolves(site, page, url):
                 broken.append((page.relative_to(site), url))
 
     if missing_documents or broken:
@@ -90,4 +87,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
