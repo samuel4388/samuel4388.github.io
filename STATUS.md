@@ -1,37 +1,32 @@
 ---
 status_schema: 2
 project_id: myblog
-operational_state: MAINTENANCE
+operational_state: ACTIVE
 lifecycle_type: ONGOING
-updated_at: 2026-08-28
+updated_at: 2026-12-23
 ---
 
 # Blog Status
 
 ## Current summary
 
-The Quarto blog is in `MAINTENANCE`: the existing public site remains available, but regular writing is not currently underway. Change the operational state to `ACTIVE` when drafting or publishing new posts resumes.
+The Korean library is live at [samuel4388.github.io](https://samuel4388.github.io/).
+The catalog covers nine original articles with their original dates and URLs.
+Five are filed under 수학, two under 언어 and two under 생각.
 
-## Completed and working
+## Verification on 2026-12-23
 
-- A temporary public build completed on 2026-08-28 with 11 documents and 284 internal links or resources validated.
-- The public GitHub Pages URL returned HTTP 200 on 2026-08-28.
-- The tracked `docs/` directory remains unchanged by this reporting rollout.
+- Local Quarto 1.9.38 build passed for 11 pages, 150 internal references,
+  152 TeX expressions and four original images. Chrome checks covered
+  widths from 320 to 1440 pixels.
+- The tracked docs in 9452209 matched an independent build from a fresh
+  clone of the public main branch.
+- GitHub Pages reported 9452209 built from main and /docs. All 22 published
+  files and ten directory URLs returned the expected bytes over HTTPS.
+  The previous published revision was b44f9eb.
 
-## Known issues and risks
+## Maintenance
 
-- A fresh build with the current Quarto toolchain differs from tracked `docs/`, including generated HTML and site-library assets. The differences were not adopted or investigated in this rollout.
-- Local `main` had one pre-existing commit not present in the local `origin/main` reference. The live page response does not by itself prove which commit or generated files are deployed.
-
-## Decisions needed
-
-- When writing resumes, decide whether to review and adopt a fresh `docs/` build before publishing new content.
-
-## Next actions
-
-- Keep the project in `MAINTENANCE` until new drafting or publication work begins.
-
-## Verification
-
-- 2026-08-28: `scripts/build-public.sh` passed using a temporary output directory; tracked `docs/` was not overwritten.
-- 2026-08-28: the public URL returned HTTP 200. Exact deployment revision, visual rendering, external links, and browser compatibility were not verified.
+Keep public.json in sync with the published articles. Test changes with
+a temporary output directory before updating docs. MathML spacing may vary
+across browsers. Physical mobile devices were not tested for this release.
