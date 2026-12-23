@@ -4,3 +4,5 @@
 **/*.quarto_ipynb
 __pycache__/
 *.py[cod]
+
+/_raw/

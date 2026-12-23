@@ -1,25 +1,16 @@
 project:
-  type: website
-  output-dir: docs
-
-website:
-  title: "사무엘의 수리 언어 블로그"
-  navbar:
-    left:
-      - href: index.qmd
-        text: 홈
-      - href: about.qmd
-        text: 소개
-    right:
-      - icon: github
-        href: https://github.com/samuel4388
-      - icon: twitter-x
-        href: https://x.com/sam458755
-  page-navigation: true
-
+  type: default
+  output-dir: _raw
+execute:
+  enabled: false
 format:
   html:
-    theme: cosmo
-    css: styles.css
-    math: mathjax
-    title-block-banner: true
+    theme: none
+    html-math-method: mathml
+    toc: false
+    section-divs: true
+    link-external-icon: false
+    anchor-sections: false
+    code-copy: false
+    highlight-style: none
+    from: markdown-smart

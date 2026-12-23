@@ -1,16 +1,6 @@
 ---
 title: "소개"
-image: profile.jpg
-about:
-  template: jolla
-  links:
-    - icon: facebook
-      text: Facebook
-      href: https://www.facebook.com/profile.php?id=100007849175784
-    - icon: github
-      text: Github
-      href: https://github.com/samuel4388
-
+lang: ko
 ---
 
 저는 다양한 언어와 수학을 좋아하는 **사무엘**(본명: 김상윤(金尙潤))입니다.

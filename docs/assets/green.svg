@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220">
+  <defs>
+    <pattern id="points" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r=".8" fill="#929787" opacity=".55"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <path d="M0 0V6" stroke="#456a65" opacity=".32" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="220" fill="#efeee5"/>
+  <rect width="400" height="220" fill="url(#points)"/>
+  <path d="M40 181H360l-7-4m7 4-7 4M76 202V19l-4 7m4-7 4 7" fill="none" stroke="#566860"/>
+  <path d="M111 122C123 68 184 96 211 59S321 35 314 101S234 137 204 154S102 163 111 122Z" fill="url(#hatch)" stroke="#365f60" stroke-width="2.5"/>
+  <path d="M145 77l-16 12 20 3-5-7ZM313 126l2-19-13 14 8-1Z" fill="#a54f36"/>
+  <g font-family="Georgia,serif" font-style="italic" font-size="21" fill="#345957">
+    <text x="204" y="113">D</text><text x="323" y="74" fill="#984733">C</text>
+    <text x="357" y="201" font-size="17">x</text><text x="58" y="26" font-size="17">y</text>
+  </g>
+</svg>

@@ -1,47 +1,37 @@
-# 사무엘의 수리 언어 블로그
+# 사무엘의 서재
 
-Quarto로 만드는 공개 블로그입니다.
+[사무엘의 수리 언어 블로그](https://samuel4388.github.io/)를 만드는 Quarto 프로젝트입니다. GitHub Pages는 main의 docs를 사용합니다.
 
-## 구조
+## 공개 원고와 목록
 
-```text
-_quarto.yml                 블로그 설정
-posts/                      글과 이미지
-docs/                       GitHub Pages 공개 산출물
-scripts/                    빌드와 렌더 검사 도구
-```
+- index.qmd와 about.qmd는 홈과 소개의 본문입니다.
+- posts 아래 각 글의 index.qmd에 제목, 최초 발행일과 세부 분류가 있습니다. 기존 링크를 유지하려면 폴더 이름을 유지하세요.
+- public.json에서 공개할 원고, 분야와 이미지를 지정합니다. 분야는 수학, 언어, 생각 중 하나입니다. 기존 세부 분류는 검색과 관련 글에 함께 사용합니다.
+- assets에 서재 디자인과 검색 기능이 있습니다. scripts/shelf.py가 한국어 페이지를 구성합니다.
+- 이 저장소는 공개입니다. 목록에 없는 파일도 Git에 커밋하면 공개되므로 공개 대상만 추가하세요.
 
-## 준비
+## 빌드와 확인
 
-Quarto 1.9.38과 Python 3이 필요합니다. 기본 Quarto 위치는 `~/.local/share/quarto/1.9.38/bin/quarto`이며, 다른 위치라면 `QUARTO_BIN` 환경변수로 지정할 수 있습니다.
+Quarto 1.9.38과 Python 3.9 이상을 사용합니다. Quarto 경로는 QUARTO_BIN으로 지정할 수 있습니다.
 
-## 공개 빌드와 GitHub Pages
-
-GitHub Pages는 `main` 브랜치의 `docs/`를 사용합니다. 공개 산출물을 갱신하려면 다음을 실행합니다.
-
-```sh
-./scripts/build-public.sh
-```
-
-이 명령은 렌더 후 한글 URL을 정규화하고 문서와 내부 링크를 검사합니다. `docs/` 변경은 commit 전에 반드시 검토합니다. 공개 파일을 바꾸지 않고 시험하려면 별도 출력 위치를 지정합니다.
+먼저 저장소 최상위 폴더에서 임시 빌드를 실행합니다.
 
 ```sh
 PUBLIC_OUTPUT_DIR="$PWD/.build-check" ./scripts/build-public.sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory .build-check
 ```
 
-수동 검사는 다음과 같이 다시 실행할 수 있습니다.
+[로컬 미리보기](http://127.0.0.1:8000/)에서 글 목록과 본문, 검색을 확인합니다. 서버는 Control+C로 멈춥니다.
+
+빌드 명령은 명시된 입력만 임시 폴더에 복사하고 코드 실행을 끈 채 Quarto로 본문과 MathML을 만듭니다. 이어서 탐색 메뉴와 검색 색인을 만들고 출력 파일, 발행일, 분야, 한글 경로, 링크, 수식과 이미지를 검사합니다. 이전 글의 원본은 변경하지 않습니다. 단독 quarto render는 최종 사이트 구성 단계를 수행하지 않습니다.
+
+공개용 결과를 검토한 뒤 docs를 갱신하고 차이를 확인합니다.
 
 ```sh
+./scripts/build-public.sh
 python3 scripts/check-rendered-site.py --site docs --project .
+git status --short
+git diff --stat
 ```
 
-## 도구 업데이트
-
-Quarto를 바꿀 때는 기존 버전을 먼저 제거하지 않습니다. 새 버전으로 임시 빌드를 만들고 다음을 확인한 뒤 스크립트의 요구 버전을 변경합니다.
-
-- 9개 포스트와 전체 11개 문서 렌더
-- URL 집합, 한글 경로, 내부 링크, 이미지, MathJax, 홈 listing과 About
-
-## 주의 사항
-
-- 공개 빌드와 렌더 검사를 통과한 경우에만 `docs/`를 commit합니다.
+기존 출력 폴더에 새 결과에 없는 파일이 있으면 덮어쓰기를 멈춥니다. 이 경우 빈 임시 폴더에서 먼저 결과를 확인하세요. main에 반영한 뒤에는 Pages 배포 커밋과 실제 공개 파일도 확인하세요.

@@ -1,0 +1,53 @@
+[
+  {
+    "source": "posts/250326_그린_정리란_무엇일까/index.qmd",
+    "field": "수학",
+    "images": []
+  },
+  {
+    "source": "posts/250330_Crossy_Road와_확률/index.qmd",
+    "field": "생각",
+    "images": [
+      "img_1522.png"
+    ]
+  },
+  {
+    "source": "posts/250330_자연어와_컴퓨터_언어/index.qmd",
+    "field": "언어",
+    "images": []
+  },
+  {
+    "source": "posts/250407_나의_발견/index.qmd",
+    "field": "생각",
+    "images": []
+  },
+  {
+    "source": "posts/250513_순서_통계량_문제를_다중_적분으로_접근해_보았다/index.qmd",
+    "field": "수학",
+    "images": []
+  },
+  {
+    "source": "posts/250514_모자_문제-포함-배제의_원리-/index.qmd",
+    "field": "수학",
+    "images": [
+      "Venn_diagram_ABC_BW_Explanation.png"
+    ]
+  },
+  {
+    "source": "posts/250515_네덜란드어_감탄문/index.qmd",
+    "field": "언어",
+    "images": [
+      "GPT_portrait.png"
+    ]
+  },
+  {
+    "source": "posts/250515_무작위_보행에서의_거리_제곱의_기댓값/index.qmd",
+    "field": "수학",
+    "images": []
+  },
+  {
+    "source": "posts/250619_지시_변수를_이렇게도_저렇게도/index.qmd",
+    "field": "수학",
+    "images": []
+  }
+]

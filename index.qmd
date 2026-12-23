@@ -1,13 +1,6 @@
 ---
 title: "사무엘의 수리 언어 블로그"
-listing:
-  contents: posts
-  sort: "date desc"
-  type: grid
-  categories: true
-page-layout: full
-title-block-banner: true
-format: html
+lang: ko
 ---
 
 저는 다양한 언어와 수학을 좋아하는 **사무엘**(본명: 김상윤(金尙潤))입니다.
