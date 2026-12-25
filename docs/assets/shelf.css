@@ -35,14 +35,14 @@ h2{font-size:clamp(24px,2.5vw,35px)}
 .arrow{display:inline-block;margin-left:10px;font:1.3em Arial;vertical-align:-.02em}
 
 .hero{display:grid;grid-template-columns:44fr 56fr;align-items:center;position:relative;padding:36px 0 30px;min-height:400px}
-.hero h1{font-size:clamp(66px,7.3vw,108px);letter-spacing:-.078em;line-height:1.04;margin:28px 0 18px;font-weight:700}
+.hero h1{font-size:clamp(32px,4.7vw,64px);letter-spacing:-.065em;line-height:1.16;margin:28px 0 18px;font-weight:700}
 .hero .blurb{font-size:clamp(17px,1.6vw,22px);line-height:1.6;letter-spacing:-.04em}
 .hero .go{margin-top:25px;font-size:16px;display:inline-block;border-bottom:1px solid;padding-bottom:3px}
 .cover{position:relative}
 .cover figcaption{display:flex;justify-content:space-between;color:var(--mut);margin-top:6px}
 
 .a .logo svg{color:var(--ac)}
-.a .herotext h1 span{color:var(--ac)}
+.hero h1::after{content:".";color:var(--ac)}
 .a .kicker{font-weight:bold}
 .a .hero{padding-top:22px}
 .a .cover svg{overflow:visible}
@@ -114,7 +114,6 @@ aside .kicker{margin-bottom:11px;display:block}
 .row .tags{order:3;width:100%}
 .row .num{display:none}
 .hero{min-height:0}
-.hero h1{font-size:59px}
 .textgrid{display:block}
 .textgrid aside{display:none}
 }
@@ -125,8 +124,7 @@ header{height:64px}
 .logo svg{width:26px}
 nav{gap:19px;font-size:14px}
 .hero{display:flex;flex-direction:column;align-items:stretch;gap:13px;padding:31px 0 22px}
-.hero h1{font-size:clamp(41px,9.3vw,57px);margin:16px 0 11px}
-.hero br{display:none}
+.hero h1{font-size:clamp(31px,10.4vw,53px);margin:16px 0 11px}
 .hero .blurb{font-size:16px}
 .hero .go{display:none}
 .a .cover{margin:0 1%}
@@ -185,8 +183,12 @@ a{text-decoration:none}
 @media(max-width:680px){.wrap{width:90%}nav{gap:14px}.logo{font-size:17px}
 .prose .equation{padding:16px 8px;font-size:1.04em}.textgrid.short{padding-top:24px}
 .row time{align-self:start;padding-top:4px}.row .tags{width:100%}
-.articlehead h1{font-size:clamp(28px,7.6vw,33px)}.hero h1{font-size:clamp(36px,10.6vw,53px)}
+.articlehead h1{font-size:clamp(28px,7.6vw,33px)}
 .topiclist button{min-height:32px}nav a,.tags a{padding-block:5px}}
+@media(max-width:500px){
+header{height:auto;flex-direction:column;align-items:flex-start;gap:10px;padding:16px 0 10px}
+nav{width:100%;justify-content:space-between}
+}
 @media(max-width:390px){nav{gap:10px;font-size:13px}.logo svg{width:22px}.logo{font-size:16px}.row{gap:8px}.row time{font-size:10px}}
 
 .prose .quarto-figure-left img,.prose img[data-fig-align=left]{margin-inline:0 auto}

@@ -12,7 +12,7 @@ from pathlib import Path
 from shelf import layout, topics
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ('shelf.css', 'library.js', 'orbit.svg')
+ASSETS = ('shelf.css', 'library.js', 'ellipses.svg')
 
 
 # Only the rendering copy is decorated. The actual QMD and SQLite body stay raw.
@@ -46,7 +46,7 @@ def prepare_lines(text, plan):
     for i,line in enumerate(lines):
         if re.match(r'^ {0,3}(?:#{1,6}\s|---\s*$|\$\$|!\[)',line):
             boundary.add(i)
-    prefix = 'ORBITSPACER'
+    prefix = 'BLOGSPACER'
     while prefix in text:
         prefix += 'Z'
     gaps = {}

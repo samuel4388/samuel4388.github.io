@@ -1,4 +1,4 @@
-"""Public Orbit renderer. Every index is derived from the supplied pages alone."""
+"""Public blog renderer. Every index is derived from the supplied pages alone."""
 import json
 import re
 from html import escape as e, unescape
@@ -41,11 +41,12 @@ def tags(p,base):
 
 def home(posts, pages):
     year=pages[posts[0]]['date'][:4] if posts else '—'
-    art=f'''<section class="hero"><div class="herotext"><span class="kicker">SAMUEL’S LIBRARY　/　{year}</span>
-<h1>사무엘의<br> 서재<span>.</span></h1>
+    first, _, rest = pages['index.html']['title'].partition(' ')
+    art=f'''<section class="hero"><div class="herotext"><span class="kicker">MATHEMATICS &amp; LANGUAGE　/　{year}</span>
+<h1>{e(first)}<br> {e(rest)}</h1>
 <p class="blurb">수학과 언어를 공부하며 쓴 글</p>
 <a class="go" href="list.html">글 찾아보기<span class="arrow">↗</span></a></div>
-<figure class="cover"><img src="assets/orbit.svg" alt="겹쳐 회전하는 푸른 타원과 두 개의 주홍색 점">
+<figure class="cover"><img src="assets/ellipses.svg" alt="겹쳐 회전하는 푸른 타원과 두 개의 주홍색 점">
 <figcaption><small>FIG. 01</small><small>타원의 회전과 평행이동</small></figcaption></figure></section>'''
     return art+f'''<div class="section flex between"><h2>최근 글<small>{len(posts):02}</small></h2>
 <a class="link" href="list.html">전체 글<span class="arrow">↗</span></a></div>'''+rows(posts, pages, False)
@@ -109,11 +110,17 @@ def layout(url, pages, posts, icons):
         content=f'''<article class="about"><img src="profile.jpg" alt="프로필 사진"><h1>{e(title)}</h1>
 <div class="prose">{pages[url]['body']}</div><p>{FB}　{SOCIAL}</p></article>'''
     else: content=article(url,pages,posts,base,graph)
+    site = pages['index.html']['title']
+    tab = site if url == 'index.html' else f'{title} · {site}'
     return f'''<!doctype html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} · 사무엘의 서재</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(tab)}</title>
+<meta name="application-name" content="{e(site)}">
+<meta property="og:site_name" content="{e(site)}">
+<meta property="og:title" content="{e(tab)}">
 <link rel="stylesheet" href="{base}styles.css"><link rel="stylesheet" href="{base}assets/shelf.css">
 <script defer src="{base}assets/library.js"></script></head><body class="a"><div class="wrap">
-<header id="top"><a class="logo" href="{base}index.html">{LOGO}사무엘의 서재</a>
+<header id="top"><a class="logo" href="{base}index.html">{LOGO}{e(site)}</a>
 <nav aria-label="사이트 메뉴">{nav("index.html","홈")}{nav("list.html","글 목록")}{nav("about.html","소개")}
 <a aria-label="글 검색" href="{base}list.html#search">{icons["glass"]}</a></nav></header>
 <main>{content}</main><footer class="foot"><span>{SOCIAL}</span><a href="#top">맨 위로 ↑</a></footer></div></body></html>'''

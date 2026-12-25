@@ -73,7 +73,7 @@ def validate(site, root):
     images = {'profile.jpg'} | {
         str(Path(p['source']).with_name(name)) for p in items for name in p['images']
     }
-    assets = {'assets/' + name for name in ('orbit.svg', 'shelf.css', 'library.js')}
+    assets = {'assets/' + name for name in ('ellipses.svg', 'shelf.css', 'library.js')}
     expected = {'list.html'} | pages | images | assets | {'styles.css', 'search.json', 'listings.json'}
     files = {normalized(p.relative_to(site)) for p in site.rglob('*') if p.is_file()}
     check(files == expected, sorted(files ^ expected))
@@ -88,6 +88,20 @@ def validate(site, root):
     listing = json.loads((site / 'listings.json').read_text())
     search = json.loads((site / 'search.json').read_text())
     check(len(search) == len(pages) and {x['href'] for x in search} == pages, 'search')
+    site_name = next(x['title'] for x in search if x['href'] == 'index.html')
+    check(site_name == '사무엘의 수리 언어 블로그', '홈 이름')
+    titles = {x['href']: x['title'] for x in search}
+    titles['list.html'] = '글 목록'
+    for url, text in texts.items():
+        tab = site_name if url == 'index.html' else f'{titles[url]} · {site_name}'
+        head = text.split('</head>', 1)[0]
+        check(re.findall(r'<title>(.*?)</title>', head) == [html.escape(tab)], url)
+        check(f'<meta name="application-name" content="{site_name}">' in head and
+              f'<meta property="og:site_name" content="{site_name}">' in head and
+              f'<meta property="og:title" content="{html.escape(tab)}">' in head, url)
+        check(f'</svg>{site_name}</a>' in text.split('</header>', 1)[0], url)
+    check(plain(texts['index.html'].split('<h1>', 1)[1].split('</h1>', 1)[0]) == site_name,
+          '홈 제목')
     order = links['list.html'].rows
     check(links['index.html'].rows == order[:5], 'home')
     check(len(order) == len(posts) and set(order) == posts.keys(), 'rows')

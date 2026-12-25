@@ -6,25 +6,41 @@ lifecycle_type: ONGOING
 updated_at: 2026-12-25
 ---
 
-# Blog Status
+# 사무엘의 수리 언어 블로그
 
 ## Current summary
 
-The Korean library is live at [samuel4388.github.io](https://samuel4388.github.io/).
+The last published version is at [samuel4388.github.io](https://samuel4388.github.io/).
 The catalog covers nine original articles with their original dates and URLs.
 Five are filed under 수학, two under 언어 and two under 생각.
 
-## Local Orbit release candidate on 2026-12-25
+## Local name update on 2026-12-25
+
+- The home heading, navigation, page titles, sharing metadata and search
+  index use the site name from index.qmd. The cover file is now ellipses.svg.
+- Two separate Quarto builds and the tracked docs match across all 22 files.
+  The 12 pages passed 213 internal reference checks. All nine article bodies,
+  dates, links, search records, four images and 152 formulas are unchanged.
+  Chrome checks covered 320–1440 px, tag filtering and text search.
+- This update has not been pushed or deployed. At verification, remote main
+  was 73b4838 and all 22 live files matched that revision over HTTPS.
+
+## Published version on 2026-12-25 (73b4838)
 
 - Two isolated builds produced the same 22 files. Checks covered 12 pages,
   213 internal references, 152 TeX expressions and four original images.
 - All nine article bodies matched the tracked HTML. URLs and dates were
   preserved. The new list combines existing fields and categories as tags.
-- The local docs directory matches the reviewed 22-file export byte for byte.
+- At publication the local docs directory matched the reviewed 22-file export byte for byte.
   Safari review covered the home page and one article at desktop and narrow
   widths. Touch interaction on a physical phone is unverified.
-- The latest confirmed successful Pages run was for 87b40da. The Orbit
-  changes are local and uncommitted. No push or deployment was made.
+- GitHub main advanced from 87b40da to 73b4838. All 57 repository files
+  matched the planned release. [Pages run 51755125781](https://github.com/samuel4388/samuel4388.github.io/actions/runs/51755125781)
+  completed successfully, including the deploy job.
+- The live home, list, about page and nine original article URLs loaded.
+  The browser showed the original dates, 152 MathML expressions and all
+  article images. Tag filtering and search worked. No page overflow was
+  observed at 390px. The later local name review also verified the published bytes.
 
 ## Verification on 2026-12-23
 
