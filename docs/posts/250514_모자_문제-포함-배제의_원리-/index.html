@@ -1,20 +1,13 @@
-<!doctype html>
-<html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>모자 문제(포함-배제의 원리) · 사무엘의 서재</title>
-<link rel="stylesheet" href="../../styles.css">
-<link rel="stylesheet" href="../../assets/shelf.css">
-<script defer src="../../assets/library.js"></script></head>
-<body><div class="book" id="frame">
-<header id="top"><div class="wrap flex">
-<a class="logo" href="../../index.html"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7Q8 7 12 12Q16 7 22 7V19Q16 19 12 22Q8 19 2 19ZM12 12V22M5 4Q8 4 10 6M19 4Q16 4 14 6"/><path fill="currentColor" stroke="none" d="M12 0L13 3L15 4L13 5L12 8L11 5L9 4L11 3Z"/></svg>사무엘의 서재</a>
-<nav aria-label="사이트 메뉴"><a href="../../index.html" class="home">서재</a><a href="../../about.html" class="about-link">소개</a>
-<a class="glass flex" href="../../index.html#search" aria-label="글 검색"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></a>
-</nav></div></header>
-<main class="wrap"><a href="../../index.html" class="back"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3M9 6l-6 6 6 6"/></svg>서재로</a><article class="note">
-<div class="article-head"><div class="meta"><span class="rowtag" style="--topic:#355e91"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 11 4 21 19ZM3 19 18 11M11 4 11 19"/></svg>수학</span><time datetime="2025-05-14">2025. 05. 14</time></div>
-<h1>모자 문제(포함-배제의 원리)</h1><div class="tags"><a class="category" href="../../index.html#category=mathematics">mathematics</a><a class="category" href="../../index.html#category=probability">probability</a></div></div>
-<div class="read"><div class="prose"><p><em>A First Course in Probability</em>, 9th edition by Sheldon Ross<br>
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>모자 문제(포함-배제의 원리) · 사무엘의 서재</title>
+<link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../../assets/shelf.css">
+<script defer src="../../assets/library.js"></script></head><body class="a"><div class="wrap">
+<header id="top"><a class="logo" href="../../index.html"><svg aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><path d="M0 31 11 5h7L7 31zm10 0L21 5h6L17 31zm10 0L30 5h6L26 31z"/></svg>사무엘의 서재</a>
+<nav aria-label="사이트 메뉴"><a href="../../index.html">홈</a><a href="../../list.html">글 목록</a><a href="../../about.html">소개</a>
+<a aria-label="글 검색" href="../../list.html#search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></a></nav></header>
+<main><article><div class="articlehead"><div class="meta"><a class="kicker" href="../../list.html">← 글 목록</a><time datetime="2025-05-14">2025.05.14</time></div>
+<h1>모자 문제(포함-배제의 원리)</h1><div class="tags"><a href="../../list.html#tag=%EC%88%98%ED%95%99">수학</a><a href="../../list.html#tag=%ED%99%95%EB%A5%A0%EB%A1%A0">확률론</a></div></div>
+<div class="textgrid short"><div class="prose"><p><em>A First Course in Probability</em>, 9th edition by Sheldon Ross<br>
 Chapter 2, Example 5m, p.39</p>
 <p><strong>예제 5m</strong> <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></span>명의 남성이 파티에서 각자 자신의 모자를 방 한가운데에 던진다고 하자.<br>
 모자들은 먼저 무작위로 섞이고, 각각의 남성이 모자를 하나씩 고른다.<br>
@@ -87,8 +80,5 @@ P\left(\bigcup_{i=1}^N E_i\right) = \sum_{n=1}^N \frac{(-1)^{n+1}}{n!}
 e^{-1} = \sum_{i=0}^\infty \frac{(-1)^i}{i!} \approx 0.3679
 </annotation></semantics></math></span></p>
 <p>즉, 사람이 많아질수록 아무도 자기 모자를 고르지 않을 확률은 **약 <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>e</mi></mfrac><mo>≈</mo><mn>0.3679</mn></mrow><annotation encoding="application/x-tex">\frac{1}{e} \approx 0.3679</annotation></semantics></math></span>**로 수렴한다.</p>
-<p>뭔가 0으로 수렴할 것 같은 문제의 답이 뜬금없어 보이는 <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mi>e</mi></mfrac><annotation encoding="application/x-tex">\frac{1}{e}</annotation></semantics></math></span>으로 수렴한다는 점이 신기하다.</p><div class="end" aria-hidden="true">⁂</div></div>
-<aside class="related"><div class="aside-title">함께 읽기</div><a href="../250619_지시_변수를_이렇게도_저렇게도/index.html"><b>지시 변수를 이렇게도 저렇게도</b><small>수학 · <time datetime="2025-06-19">2025. 06. 19</time></small></a><a href="../250515_무작위_보행에서의_거리_제곱의_기댓값/index.html"><b>무작위 보행에서의 거리 제곱의 기댓값</b><small>수학 · <time datetime="2025-05-15">2025. 05. 15</time></small></a></aside></div></article></main>
-<footer class="flex wrap"><div class="social"><a href="https://github.com/samuel4388">GitHub</a><a href="https://x.com/sam458755">X</a></div>
-<a class="flex" href="#top">맨 위로<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3M5 10l7-7 7 7"/></svg></a></footer>
-</div></body></html>
+<p>뭔가 0으로 수렴할 것 같은 문제의 답이 뜬금없어 보이는 <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mi>e</mi></mfrac><annotation encoding="application/x-tex">\frac{1}{e}</annotation></semantics></math></span>으로 수렴한다는 점이 신기하다.</p><div class="end" aria-hidden="true">⁂</div>
+<section class="related"><h3>태그가 겹치는 글</h3><a href="../../posts/250619_지시_변수를_이렇게도_저렇게도/index.html">↗　지시 변수를 이렇게도 저렇게도</a><a href="../../posts/250515_무작위_보행에서의_거리_제곱의_기댓값/index.html">↗　무작위 보행에서의 거리 제곱의 기댓값</a><a href="../../posts/250513_순서_통계량_문제를_다중_적분으로_접근해_보았다/index.html">↗　순서 통계량 문제를 다중 적분으로 접근해 보았다</a></section></div></div></article></main><footer class="foot"><span><a href="https://github.com/samuel4388">GitHub</a>　<a href="https://x.com/sam458755">X</a></span><a href="#top">맨 위로 ↑</a></footer></div></body></html>

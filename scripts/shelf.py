@@ -1,116 +1,119 @@
-"""Korean library layout. All links are relative, including links to article images."""
+"""Public Orbit renderer. Every index is derived from the supplied pages alone."""
 import json
-from html import escape as esc
-from posixpath import dirname, relpath
+import re
+from html import escape as e, unescape
+from urllib.parse import quote, unquote
+import unicodedata
 
-FIELDS = {'수학': ('m', '#355e91'), '언어': ('l', '#965032'), '생각': ('n', '#755584')}
-SOCIAL = '<a href="https://github.com/samuel4388">GitHub</a><a href="https://x.com/sam458755">X</a>'
-FACEBOOK = 'https://www.facebook.com/profile.php?id=100007849175784'
+ALIASES = dict(mathematics='수학', probability='확률론', calculus='미적분학', language='언어',
+               linguistics='언어학', life='일상', personal='개인')
+LOGO = '<svg aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><path d="M0 31 11 5h7L7 31zm10 0L21 5h6L17 31zm10 0L30 5h6L26 31z"/></svg>'
+SOCIAL='<a href="https://github.com/samuel4388">GitHub</a>　<a href="https://x.com/sam458755">X</a>'
+FB='<a href="https://www.facebook.com/profile.php?id=100007849175784">Facebook</a>'
 
+def topics(p):
+    return list(dict.fromkeys(ALIASES.get(t,t) for t in [p['field'],*p['categories']] if t))
 
-def tag(post, icons):
-    code, color = FIELDS[post['field']]
-    return f'<span class="rowtag" style="--topic:{color}">{icons[code]}{post["field"]}</span>'
+def target(url):
+    path = unicodedata.normalize('NFC',unquote(unescape(url)))
+    match = re.fullmatch(r'\.\./([\w-]+)/index\.html',path)
+    return 'posts/'+match[1]+'/index.html' if match else None
 
+def connections(pages, posts):
+    graph={}
+    for path in posts:
+        edges=[]
+        for val in re.findall(r'<a\b[^>]*?\bhref="([^"]+)"',pages[path]['body']):
+            dst=target(val)
+            if dst and dst not in posts:
+                raise ValueError('미공개 또는 누락된 글로 연결됩니다.')
+            if dst in posts and dst!=path and dst not in edges:
+                edges.append(dst)
+        graph[path]=edges
+    return graph
 
-def date(post):
-    value = post['date']
-    return f'<time datetime="{value}">{value.replace("-", ". ")}</time>'
+def date(p):
+    d=p['date']
+    return f'<time datetime="{d}">{d.replace("-",".")}</time>'
 
+def tags(p,base):
+    return '<div class="tags">'+''.join(f'<a href="{base}list.html#tag={quote(t)}">{e(t)}</a>' for t in topics(p))+'</div>'
 
-def home(pages, posts, icons):
-    entries = {}
-    rows = []
-    for url in posts:
-        p = pages[url]
-        entries[url] = [p['field'], p['categories'], ' '.join([p['title'], p['field'], p['text'], *p['categories']])]
-        rows.append(f'''<a href="{esc(url)}" class="row" data-key="{esc(url)}">
-{tag(p, icons)}<div><h3>{esc(p["title"])}</h3><p>{esc(p["excerpt"])}</p></div>{date(p)}</a>''')
-    data = json.dumps(entries, ensure_ascii=False).replace('<', r'\u003c')
-    filters = ['<button data-topic="" aria-pressed="true" class="on">전체</button>']
-    for name in FIELDS:
-        count = sum(pages[k]['field'] == name for k in posts)
-        filters.append(f'<button data-topic="{name}" aria-pressed="false">{name}<small>{count}</small></button>')
-    categories = sorted({c for k in posts for c in pages[k]['categories']})
-    menu = ''.join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in categories)
-    first = posts[-1]
-    feature = pages[first]
-    matches = ''.join(
-        f'<a class="page-match" hidden href="{url}" data-content="{esc(pages[url]["title"]+" "+pages[url]["text"])}">'
-        f'{esc(pages[url]["title"])}</a>' for url in ('index.html', 'about.html'))
-    return f'''<div class="intro">
-<div class="copy"><h1>개념 서재 <i>&amp;</i> 생각 노트</h1>{pages["index.html"]["body"]}</div>
-<img class="land" src="assets/landscape.svg" alt=""></div>
-<div class="tools flex">
-<div class="topics">{"".join(filters)}</div>
-<select id="category" aria-label="세부 분류"><option value="">전체 분류</option>{menu}</select>
-<label class="find">{icons["glass"]}<input type="search" id="search" aria-label="서재 검색"
-placeholder="제목과 본문 검색" autocomplete="off"><kbd>/</kbd></label></div>
-<div class="results split"><div>
-<div class="filterstate" hidden><span role="status"></span><button class="clear">전체 보기</button></div>
-{matches}
-<section class="group"><div class="head"><h2>최근 글</h2><span>{len(rows)}</span></div>
-{"".join(rows)}</section><p class="empty" hidden>일치하는 글이 없습니다.</p></div>
-<aside class="feature"><h2 class="pick">{icons["mark"]}서재의 첫 글</h2>
-<a href="{esc(first)}"><img class="plate" src="assets/green.svg" alt="영역 D와 경계 곡선 C">
-<div>{tag(feature, icons)}<h3>{esc(feature["title"])}</h3>
-<p>{esc(feature["excerpt"])}</p><span class="jump">글 읽기{icons["arrow"]}</span></div></a></aside></div>
-<script type="application/json" id="library-data">{data}</script>'''
+def home(posts, pages):
+    year=pages[posts[0]]['date'][:4] if posts else '—'
+    art=f'''<section class="hero"><div class="herotext"><span class="kicker">SAMUEL’S LIBRARY　/　{year}</span>
+<h1>사무엘의<br> 서재<span>.</span></h1>
+<p class="blurb">수학과 언어를 공부하며 쓴 글</p>
+<a class="go" href="list.html">글 찾아보기<span class="arrow">↗</span></a></div>
+<figure class="cover"><img src="assets/orbit.svg" alt="겹쳐 회전하는 푸른 타원과 두 개의 주홍색 점">
+<figcaption><small>FIG. 01</small><small>타원의 회전과 평행이동</small></figcaption></figure></section>'''
+    return art+f'''<div class="section flex between"><h2>최근 글<small>{len(posts):02}</small></h2>
+<a class="link" href="list.html">전체 글<span class="arrow">↗</span></a></div>'''+rows(posts, pages, False)
 
+def rows(posts, pages, full):
+    parts=[]
+    for i,key in enumerate(posts if full else posts[:5]):
+        p=pages[key]
+        link=f'<a class="name" data-key="{e(key)}" href="{e(key)}">{e(p["title"])}</a>'
+        title = link + tags(p, '')
+        if full:title='<div class="twoline">'+title+'</div>'
+        parts.append(f'<div class="row"><small class="num">{len(posts)-i:02}</small>{title}{date(p)}</div>')
+    return ''.join(parts) or '<p class="empty">아직 글이 없습니다.</p>'
 
-def article(url, pages, posts, icons, href):
-    p = pages[url]
-    anchors = ''.join(f'<a href="#{esc(key)}">{title}</a>' for key, title in p['heads'])
-    toc = (f'<aside class="toc"><div class="aside-title">목차</div>{anchors}</aside>'
-           f'<details class="menu"><summary>목차</summary>{anchors}</details>') if anchors else ''
-    cats = ''.join(f'<a class="category" href="{href("index.html")}#category={esc(c)}">{esc(c)}</a>'
-                   for c in p['categories'])
-    others = [k for k in posts if k != url and pages[k]['field'] == p['field']]
-    others.sort(key=lambda k: len(set(p['categories']).intersection(pages[k]['categories'])), reverse=True)
-    links = ''.join(f'<a href="{href(k)}"><b>{esc(pages[k]["title"])}</b>'
-                    f'<small>{pages[k]["field"]} · {date(pages[k])}</small></a>' for k in others[:2])
-    return f'''<article class="{"concept" if anchors else "note"}">
-<div class="article-head"><div class="meta">{tag(p, icons)}{date(p)}</div>
-<h1>{esc(p["title"])}</h1><div class="tags">{cats}</div></div>
-<div class="read">{toc}<div class="prose">{p["body"]}<div class="end" aria-hidden="true">⁂</div></div>
-<aside class="related"><div class="aside-title">함께 읽기</div>{links}</aside></div></article>'''
+def listing(posts, pages):
+    items={}
+    counts={}
+    for k in posts:
+        p=pages[k]
+        labels=topics(p)
+        items[k]=[labels,' '.join([p['title'],p['text'],*labels,*p['categories']])]
+        for t in labels:counts[t]=counts.get(t,0)+1
+    buttons=''.join(f'<button data-tag="{e(t)}" aria-pressed="false">{e(t)}<sup>{counts[t]}</sup></button>'
+                    for t in sorted(counts,key=lambda t:(-counts[t],t)))
+    payload=json.dumps([items,{k:v for k,v in ALIASES.items() if v in counts}],ensure_ascii=False).replace('<',r'\u003c')
+    return f'''<div class="pagehead"><div><span class="kicker">INDEX　/　{len(posts):02}</span><h1>글 목록</h1></div>
+<label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input id="search" type="search" aria-label="제목, 본문, 태그 검색" placeholder="제목, 본문, 태그 검색" autocomplete="off"></label></div>
+<div class="topiclist" aria-label="태그를 여러 개 선택하면 모두 포함한 글을 찾습니다"><button data-tag="" aria-pressed="true">전체<sup>{len(posts)}</sup></button>{buttons}</div>
+<div class="count flex between"><span role="status" id="count">전체 글　/　{len(posts)}편</span><button id="clear">초기화 ↺</button></div>
+<div class="indexgrid" id="results">{rows(posts, pages, True)}</div><p class="empty" id="none" hidden>조건에 맞는 글이 없습니다.</p>
+<script type="application/json" id="library-data">{payload}</script>'''
 
+def article(url,pages,posts,base,graph):
+    p=pages[url]
+    anchors=''.join(f'<a href="#{e(key)}">{title}</a>' for key,title in p['heads'])
+    toc=(f'<aside><span class="kicker">이 글의 목차</span>{anchors}</aside><details class="menu"><summary>목차</summary>{anchors}</details>' if anchors else '')
+    forward=graph[url]
+    back=[k for k in posts if url in graph[k]]
+    def score(k):
+        return len(set(topics(p)) & set(topics(pages[k])))
+    nearby=sorted((k for k in posts if k!=url and k not in forward+back and score(k)),key=score,reverse=True)[:3]
+    def group(title,keys):
+        if not keys:return ''
+        links=''.join(f'<a href="{base}{e(k)}">↗　{e(pages[k]["title"])}</a>' for k in keys)
+        return f'<section class="related"><h3>{title}</h3>{links}</section>'
+    return f'''<article><div class="articlehead"><div class="meta"><a class="kicker" href="{base}list.html">← 글 목록</a>{date(p)}</div>
+<h1>{e(p['title'])}</h1>{tags(p,base)}</div>
+<div class="textgrid {'short' if not toc else ''}">{toc}<div class="prose">{p['body']}<div class="end" aria-hidden="true">⁂</div>
+{group("연결된 글",forward)}{group("이 글로 연결되는 글",back)}{group("태그가 겹치는 글",nearby)}</div></div></article>'''
 
 def layout(url, pages, posts, icons):
-    def href(path):
-        return esc(relpath(path, dirname(url) or '.'))
-
-    def nav(path, name, cls):
-        active = ' aria-current="page"' if path == url else ''
-        return f'<a href="{href(path)}" class="{cls}"{active}>{name}</a>'
-
-    title = esc(pages[url]['title'])
-    back = f'<a href="{href("index.html")}" class="back">{icons["back"]}서재로</a>'
-    if url == 'index.html':
-        content = home(pages, posts, icons)
-    elif url == 'about.html':
-        content = f'''{back}<article class="about"><img src="profile.jpg" alt="프로필 사진">
-<h1>{title}</h1><div class="prose">{pages[url]["body"]}</div>
-<div class="contacts"><a href="{FACEBOOK}">Facebook</a>{SOCIAL}</div>
-<a class="jump" href="index.html">서재 둘러보기{icons["arrow"]}</a></article>'''
-    else:
-        content = back + article(url, pages, posts, icons, href)
-
-    return f'''<!doctype html>
-<html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · 사무엘의 서재</title>
-<link rel="stylesheet" href="{href("styles.css")}">
-<link rel="stylesheet" href="{href("assets/shelf.css")}">
-<script defer src="{href("assets/library.js")}"></script></head>
-<body><div class="book" id="frame">
-<header id="top"><div class="wrap flex">
-<a class="logo" href="{href("index.html")}">{icons["logo"]}사무엘의 서재</a>
-<nav aria-label="사이트 메뉴">{nav("index.html","서재","home")}{nav("about.html","소개","about-link")}
-<a class="glass flex" href="{href("index.html")}#search" aria-label="글 검색">{icons["glass"]}</a>
-</nav></div></header>
-<main class="wrap">{content}</main>
-<footer class="flex wrap"><div class="social">{SOCIAL}</div>
-<a class="flex" href="#top">맨 위로{icons["up"]}</a></footer>
-</div></body></html>
-'''
+    graph = connections(pages, posts)
+    base='../../' if url.startswith('posts/') else ''
+    def nav(path,label):
+        selected=' aria-current="page"' if path==url else ''
+        return f'<a href="{base}{path}"{selected}>{label}</a>'
+    title='글 목록' if url=='list.html' else pages[url]['title']
+    if url=='index.html': content=home(posts, pages)
+    elif url=='list.html': content=listing(posts, pages)
+    elif url=='about.html':
+        content=f'''<article class="about"><img src="profile.jpg" alt="프로필 사진"><h1>{e(title)}</h1>
+<div class="prose">{pages[url]['body']}</div><p>{FB}　{SOCIAL}</p></article>'''
+    else: content=article(url,pages,posts,base,graph)
+    return f'''<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} · 사무엘의 서재</title>
+<link rel="stylesheet" href="{base}styles.css"><link rel="stylesheet" href="{base}assets/shelf.css">
+<script defer src="{base}assets/library.js"></script></head><body class="a"><div class="wrap">
+<header id="top"><a class="logo" href="{base}index.html">{LOGO}사무엘의 서재</a>
+<nav aria-label="사이트 메뉴">{nav("index.html","홈")}{nav("list.html","글 목록")}{nav("about.html","소개")}
+<a aria-label="글 검색" href="{base}list.html#search">{icons["glass"]}</a></nav></header>
+<main>{content}</main><footer class="foot"><span>{SOCIAL}</span><a href="#top">맨 위로 ↑</a></footer></div></body></html>'''

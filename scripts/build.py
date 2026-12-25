@@ -9,10 +9,92 @@ import tempfile
 from html import escape, unescape
 from pathlib import Path
 
-from shelf import layout
+from shelf import layout, topics
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ('shelf.css', 'library.js', 'landscape.svg', 'green.svg')
+ASSETS = ('shelf.css', 'library.js', 'orbit.svg')
+
+
+# Only the rendering copy is decorated. The actual QMD and SQLite body stay raw.
+def prepare_lines(text, plan):
+    if not plan:
+        return text, {}
+    lines = text.split('\n')
+    changed = range(len(lines)-1) if plan == 'all' else set(plan)
+    # A terminal newline is a real empty editor line in a new note.
+    protected = set()
+    boundary = set()
+    fenced = None
+    for i, line in enumerate(lines):
+        marker = re.match(r'^ {0,3}(`{3,}|~{3,})', line)
+        if fenced:
+            protected.add(i)
+            if marker and marker[1].startswith(fenced):
+                fenced = None
+        elif marker:
+            fenced = marker[1]
+            protected.add(i)
+        elif re.match(r'^(?:    |\t)', line):
+            protected.add(i)
+    # Preserve line endings *inside* math (notably aligned/cases) and code.
+    for m in re.finditer(r'(?<!\\)(\$\$?)(.+?)(?<!\\)\1|`[^`]+`', text, re.S):
+        if '\n' not in m[0]:
+            continue
+        start = text.count('\n',0,m.start())
+        end = start + m[0].count('\n')
+        protected.update(range(start,end+1))
+    for i,line in enumerate(lines):
+        if re.match(r'^ {0,3}(?:#{1,6}\s|---\s*$|\$\$|!\[)',line):
+            boundary.add(i)
+    prefix = 'ORBITSPACER'
+    while prefix in text:
+        prefix += 'Z'
+    gaps = {}
+    output = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if not line.strip() and i not in protected:
+            j = i + 1
+            while j < len(lines) and not lines[j].strip() and j not in protected:
+                j += 1
+            count = sum(1 for n in range(max(0,i-1),min(j,len(lines)-1)) if n in changed)
+            count = min(count,j-i)
+            if count and not (i and re.match(r'^\s*(?:[-*+]|\d+[.)])\s',lines[i-1]) and
+                              j < len(lines) and re.match(r'^\s*(?:[-*+]|\d+[.)])\s',lines[j])):
+                marker = prefix+str(len(gaps))+'END'
+                gaps[marker] = count
+                output.extend(['',marker,''])
+            else:
+                output.extend(lines[i:j])
+            i = j
+            continue
+        if (i in changed and i+1<len(lines) and lines[i+1].strip()
+            and i not in protected and i+1 not in protected
+            and i not in boundary and i+1 not in boundary
+            and not line.endswith(('  ','\\'))):
+            line += '  '
+        output.append(line)
+        i += 1
+    return '\n'.join(output), gaps
+
+
+def finish_lines(html, gaps):
+    if not gaps:
+        return html
+    prefix = next(iter(gaps)).split('0END')[0]
+    seen = set()
+    def spacer(m):
+        key=m[1]
+        if key not in gaps:
+            return m[0]
+        seen.add(key)
+        count=gaps[key]
+        return f'<div class="line-space" aria-hidden="true" data-lines="{count}" style="height:{count}lh"></div>'
+    result = re.sub(r'<p>('+prefix+r'[0-9]+END)</p>', spacer,html)
+    if len(seen)!=len(gaps):
+        raise ValueError('빈 줄 변환을 확인하세요.')
+    return result
 
 
 def plain(value):
@@ -69,22 +151,34 @@ def build(temp, out):
     project = temp / 'input'
     project.mkdir()
     copy('_quarto.yml', project)
+    plans, gaps = {}, {}
     sources = {'index.qmd': '', 'about.qmd': ''}
     images = ['profile.jpg']
     for entry in json.loads((ROOT / 'public.json').read_text()):
+        if set(entry) - {'source', 'field', 'images', 'enter'}:
+            raise ValueError('공개 목록의 필드를 확인하세요.')
         name = entry['source']
-        if not re.fullmatch(r'posts/[^./]+/index\.qmd', name) or name in sources:
+        if not re.fullmatch(r'posts/[\w-]+/index\.qmd', name) or name in sources:
             raise ValueError(name)
         sources[name] = entry['field']
+        plan = entry.get('enter', [])
+        if plan != 'all' and not (isinstance(plan, list) and
+                                  all(type(n) is int and n >= 0 for n in plan)):
+            raise ValueError('줄바꿈 위치를 확인하세요.')
+        plans[name] = plan
         for image in entry['images']:
-            if not re.fullmatch(r'[\w-]+\.(png|jpg|webp)', image):
+            if not re.fullmatch(r'[\w-]+\.(png|jpg|webp|pdf|txt)', image):
                 raise ValueError(image)
             images.append(str(Path(name).with_name(image)))
     for name in sources:
         copy(name, project)
         path = project / name
+        if plans.get(name):
+            head, sep, text = path.read_text().partition('\n---\n')
+            text, gaps[name] = prepare_lines(text, plans[name])
+            path.write_text(head + sep + text)
         # Keep the last horizontal rule separate as in the published article.
-        if name.startswith('posts/250515_무작위_'):
+        if name.startswith('posts/') and '**.\n---\n\n' in path.read_text():
             path.write_text(path.read_text().replace('**.\n---\n\n', '**.\n\n---\n\n'))
     for name in images:
         copy(name, project)
@@ -99,18 +193,18 @@ def build(temp, out):
     for name, field in sources.items():
         url = name[:-4] + '.html'
         rendered = (project / '_raw' / url).read_text()
-        pages[url] = parse((ROOT / name).read_text(), rendered, field)
+        pages[url] = parse((ROOT / name).read_text(), finish_lines(rendered, gaps.get(name)), field)
 
     icons = json.loads((ROOT / 'assets/icons.json').read_text())
-    posts = sorted((k for k in pages if pages[k]['field']),
+    posts = sorted((k for k in pages if k.startswith('posts/')),
                    key=lambda k: pages[k]['date'], reverse=True)
-    for url in pages:
+    for url in [*pages, 'list.html']:
         dest = out / url
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(layout(url, pages, posts, icons))
 
     listing = [dict(listing='/index.html', items=['/' + url for url in posts])]
-    index = [dict(objectID=url, href=url, title=p['title'], section='', text=p['text'])
+    index = [dict(objectID=url, href=url, title=p['title'], section='', text=p['text'], tags=topics(p))
              for url, p in pages.items()]
     for filename, data in [('listings', listing), ('search', index)]:
         (out / (filename + '.json')).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
@@ -127,11 +221,21 @@ def main():
         subprocess.run([sys.executable, 'scripts/normalize-build-text.py', str(out)], check=True)
         subprocess.run([sys.executable, 'scripts/check-rendered-site.py',
                         '--project', str(ROOT), '--site', str(out)], check=True)
+        retired = []
         if dest.exists():
             for f in dest.rglob('*'):
-                if f.is_symlink() or (f.is_file() and not (out / f.relative_to(dest)).is_file()):
+                rel = f.relative_to(dest)
+                # Only retire the two old, unchanged illustrations in a reviewed docs build.
+                if (dest == ROOT / 'docs' and rel.as_posix() in ('assets/green.svg', 'assets/landscape.svg')
+                        and not f.is_symlink() and f.is_file() and not (out / rel).exists()
+                        and f.read_bytes() == (ROOT / rel).read_bytes()):
+                    retired.append(f)
+                    continue
+                if f.is_symlink() or (f.is_file() and not (out / rel).is_file()):
                     raise SystemExit('출력 폴더에 별도 파일이 있습니다. 새 빈 폴더를 지정하세요. ' + str(f))
         shutil.copytree(out, dest, dirs_exist_ok=True)
+        for f in retired:
+            f.unlink()
 
 
 if __name__ == '__main__':

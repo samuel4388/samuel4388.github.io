@@ -3,7 +3,7 @@ status_schema: 2
 project_id: myblog
 operational_state: ACTIVE
 lifecycle_type: ONGOING
-updated_at: 2026-12-23
+updated_at: 2026-12-25
 ---
 
 # Blog Status
@@ -13,6 +13,18 @@ updated_at: 2026-12-23
 The Korean library is live at [samuel4388.github.io](https://samuel4388.github.io/).
 The catalog covers nine original articles with their original dates and URLs.
 Five are filed under 수학, two under 언어 and two under 생각.
+
+## Local Orbit release candidate on 2026-12-25
+
+- Two isolated builds produced the same 22 files. Checks covered 12 pages,
+  213 internal references, 152 TeX expressions and four original images.
+- All nine article bodies matched the tracked HTML. URLs and dates were
+  preserved. The new list combines existing fields and categories as tags.
+- The local docs directory matches the reviewed 22-file export byte for byte.
+  Safari review covered the home page and one article at desktop and narrow
+  widths. Touch interaction on a physical phone is unverified.
+- The latest confirmed successful Pages run was for 87b40da. The Orbit
+  changes are local and uncommitted. No push or deployment was made.
 
 ## Verification on 2026-12-23
 
