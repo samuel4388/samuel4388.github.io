@@ -3,7 +3,7 @@ status_schema: 2
 project_id: myblog
 operational_state: ACTIVE
 lifecycle_type: ONGOING
-updated_at: 2026-12-27
+updated_at: 2026-12-28
 ---
 
 # 사무엘의 수리 언어 블로그
@@ -13,6 +13,20 @@ updated_at: 2026-12-27
 The last published version is at [samuel4388.github.io](https://samuel4388.github.io/).
 The catalog covers nine original articles with their original dates and URLs.
 Five are filed under 수학, two under 언어 and two under 생각.
+
+## Public synchronization on 2026-12-28
+
+The editor now prepares updates from the public selection. It checks
+two independent builds and only updates the public catalog, its articles
+and attachments, and the generated site. Local tests covered publishing,
+editing, removal, recovery and isolation of private material.
+
+Two clean builds reproduced all 24 previous files. The only addition
+in tracked `docs/` is `site-version.json`, a deterministic digest of
+the other files. Before rollout, the Pages build and all 24 files and
+ten directory URLs matched 88bd1aa. For subsequent releases the editor
+records a new comparison baseline only after checking the remote commit,
+the Pages result, the live files and any withdrawn URLs.
 
 ## Local integration on 2026-12-27
 

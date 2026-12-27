@@ -1,4 +1,5 @@
 """Render the explicit public catalog with Quarto in an isolated directory."""
+import hashlib
 import json
 import os
 import re
@@ -6,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from html import escape, unescape
 from pathlib import Path
 
@@ -13,6 +15,20 @@ from shelf import layout, topics
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ('shelf.css', 'library.js', 'ellipses.svg', 'mark.svg', 'favicon.svg')
+
+
+def site_version(folder):
+    """Identify the exact static release without a build date or local metadata."""
+    hashes = {}
+    for path in folder.rglob('*'):
+        if path.is_file():
+            name = unicodedata.normalize('NFC', path.relative_to(folder).as_posix())
+            if name != 'site-version.json':
+                if name in hashes or path.is_symlink():
+                    raise ValueError('공개 파일 경로를 확인하세요.')
+                hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    payload = json.dumps(hashes, sort_keys=True, separators=(',', ':')).encode()
+    return json.dumps({'sha256': hashlib.sha256(payload).hexdigest()}) + '\n'
 
 
 # Only the rendering copy is decorated. The actual QMD and SQLite body stay raw.
@@ -219,6 +235,7 @@ def main():
         out = temp / 'output'
         build(temp, out)
         subprocess.run([sys.executable, 'scripts/normalize-build-text.py', str(out)], check=True)
+        (out / 'site-version.json').write_text(site_version(out))
         subprocess.run([sys.executable, 'scripts/check-rendered-site.py',
                         '--project', str(ROOT), '--site', str(out)], check=True)
         retired = []

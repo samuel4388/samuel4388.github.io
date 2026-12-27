@@ -7,7 +7,7 @@ import re
 import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
-from build import plain
+from build import plain, site_version
 from shelf import ALIASES, topics
 from urllib.parse import unquote, urlsplit
 
@@ -76,9 +76,10 @@ def validate(site, root):
     assets = {'assets/' + name for name in (
         'ellipses.svg', 'shelf.css', 'library.js', 'mark.svg', 'favicon.svg'
     )}
-    expected = {'list.html'} | pages | images | assets | {'styles.css', 'search.json', 'listings.json'}
+    expected = {'list.html', 'site-version.json'} | pages | images | assets | {'styles.css', 'search.json', 'listings.json'}
     files = {normalized(p.relative_to(site)) for p in site.rglob('*') if p.is_file()}
     check(files == expected, sorted(files ^ expected))
+    check((site / 'site-version.json').read_text() == site_version(site), '공개 파일 지문 불일치')
     for name in images | assets | {'styles.css'}:
         check((site / name).read_bytes() == (root / name).read_bytes(), name)
 
