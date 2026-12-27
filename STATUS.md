@@ -14,6 +14,14 @@ The last published version is at [samuel4388.github.io](https://samuel4388.githu
 The catalog covers nine original articles with their original dates and URLs.
 Five are filed under 수학, two under 언어 and two under 생각.
 
+## Local integration on 2026-12-27
+
+The local blog now manages its own storage and runs independently of the
+former app servers. Isolated tests covered saving, reopening, automatic
+backup and recovery in a fresh environment. Public preview builds ran
+in temporary directories. Tracked `docs/` and the published site were
+left unchanged. Live public deployment was not rechecked.
+
 ## Local verification on 2026-12-27
 
 The running local site now uses the title mark and favicon from 88bd1aa.
