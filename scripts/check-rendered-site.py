@@ -61,7 +61,7 @@ class Links(HTMLParser):
             self.rows.append(values['href'])
         if tag == 'img':
             check('alt' in values, values)
-        for key in ('src', 'href'):
+        for key in ('src', 'href', 'srcset'):
             if values.get(key):
                 self.urls.append(values[key])
 
@@ -73,7 +73,9 @@ def validate(site, root):
     images = {'profile.jpg'} | {
         str(Path(p['source']).with_name(name)) for p in items for name in p['images']
     }
-    assets = {'assets/' + name for name in ('ellipses.svg', 'shelf.css', 'library.js')}
+    assets = {'assets/' + name for name in (
+        'ellipses.svg', 'shelf.css', 'library.js', 'mark.svg', 'favicon.svg'
+    )}
     expected = {'list.html'} | pages | images | assets | {'styles.css', 'search.json', 'listings.json'}
     files = {normalized(p.relative_to(site)) for p in site.rglob('*') if p.is_file()}
     check(files == expected, sorted(files ^ expected))
@@ -99,7 +101,14 @@ def validate(site, root):
         check(f'<meta name="application-name" content="{site_name}">' in head and
               f'<meta property="og:site_name" content="{site_name}">' in head and
               f'<meta property="og:title" content="{html.escape(tab)}">' in head, url)
-        check(f'</svg>{site_name}</a>' in text.split('</header>', 1)[0], url)
+        asset_dir = posixpath.relpath('assets', posixpath.dirname(url) or '.')
+        favicon = f'{asset_dir}/favicon.svg'
+        check(f'<link rel="icon" type="image/svg+xml" sizes="any" href="{favicon}">' in head, url)
+        header = text.split('</header>', 1)[0]
+        check(f'<source media="(prefers-reduced-motion: no-preference)" srcset="{asset_dir}/mark.svg">'
+              in header, url)
+        check(f'<img src="{favicon}" alt="" width="34" height="34"></picture>{site_name}</a>'
+              in header, url)
     check(plain(texts['index.html'].split('<h1>', 1)[1].split('</h1>', 1)[0]) == site_name,
           '홈 제목')
     order = links['list.html'].rows

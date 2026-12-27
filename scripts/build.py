@@ -12,7 +12,7 @@ from pathlib import Path
 from shelf import layout, topics
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ('shelf.css', 'library.js', 'ellipses.svg')
+ASSETS = ('shelf.css', 'library.js', 'ellipses.svg', 'mark.svg', 'favicon.svg')
 
 
 # Only the rendering copy is decorated. The actual QMD and SQLite body stay raw.

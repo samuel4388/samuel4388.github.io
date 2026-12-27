@@ -7,7 +7,6 @@ import unicodedata
 
 ALIASES = dict(mathematics='수학', probability='확률론', calculus='미적분학', language='언어',
                linguistics='언어학', life='일상', personal='개인')
-LOGO = '<svg aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><path d="M0 31 11 5h7L7 31zm10 0L21 5h6L17 31zm10 0L30 5h6L26 31z"/></svg>'
 SOCIAL='<a href="https://github.com/samuel4388">GitHub</a>　<a href="https://x.com/sam458755">X</a>'
 FB='<a href="https://www.facebook.com/profile.php?id=100007849175784">Facebook</a>'
 
@@ -112,15 +111,20 @@ def layout(url, pages, posts, icons):
     else: content=article(url,pages,posts,base,graph)
     site = pages['index.html']['title']
     tab = site if url == 'index.html' else f'{title} · {site}'
+    mark = base + 'assets/mark.svg'
+    favicon = base + 'assets/favicon.svg'
     return f'''<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(tab)}</title>
 <meta name="application-name" content="{e(site)}">
 <meta property="og:site_name" content="{e(site)}">
 <meta property="og:title" content="{e(tab)}">
+<link rel="icon" type="image/svg+xml" sizes="any" href="{favicon}">
 <link rel="stylesheet" href="{base}styles.css"><link rel="stylesheet" href="{base}assets/shelf.css">
 <script defer src="{base}assets/library.js"></script></head><body class="a"><div class="wrap">
-<header id="top"><a class="logo" href="{base}index.html">{LOGO}{e(site)}</a>
+<header id="top"><a class="logo" href="{base}index.html"><picture>
+<source media="(prefers-reduced-motion: no-preference)" srcset="{mark}">
+<img src="{favicon}" alt="" width="34" height="34"></picture>{e(site)}</a>
 <nav aria-label="사이트 메뉴">{nav("index.html","홈")}{nav("list.html","글 목록")}{nav("about.html","소개")}
 <a aria-label="글 검색" href="{base}list.html#search">{icons["glass"]}</a></nav></header>
 <main>{content}</main><footer class="foot"><span>{SOCIAL}</span><a href="#top">맨 위로 ↑</a></footer></div></body></html>'''

@@ -24,7 +24,7 @@ nav{gap:32px;font-size:16px}
 nav [aria-current]{font-weight:700;text-decoration:underline;text-underline-offset:7px}
 
 .logo{display:flex;align-items:center;gap:10px;font:700 22px var(--title);letter-spacing:-.055em}
-.logo svg{width:34px}
+.logo img{display:block;height:auto;flex:none;color-scheme:only light}
 nav svg{width:19px}
 
 h1,h2,h3{font-family:var(--title);line-height:1.27;letter-spacing:-.05em}
@@ -41,7 +41,6 @@ h2{font-size:clamp(24px,2.5vw,35px)}
 .cover{position:relative}
 .cover figcaption{display:flex;justify-content:space-between;color:var(--mut);margin-top:6px}
 
-.a .logo svg{color:var(--ac)}
 .hero h1::after{content:".";color:var(--ac)}
 .a .kicker{font-weight:bold}
 .a .hero{padding-top:22px}
@@ -121,7 +120,7 @@ aside .kicker{margin-bottom:11px;display:block}
 @media(max-width:680px){.wrap{width:89%}
 header{height:64px}
 .logo{font-size:18px;gap:6px}
-.logo svg{width:26px}
+.logo img{width:26px}
 nav{gap:19px;font-size:14px}
 .hero{display:flex;flex-direction:column;align-items:stretch;gap:13px;padding:31px 0 22px}
 .hero h1{font-size:clamp(31px,10.4vw,53px);margin:16px 0 11px}
@@ -189,7 +188,7 @@ a{text-decoration:none}
 header{height:auto;flex-direction:column;align-items:flex-start;gap:10px;padding:16px 0 10px}
 nav{width:100%;justify-content:space-between}
 }
-@media(max-width:390px){nav{gap:10px;font-size:13px}.logo svg{width:22px}.logo{font-size:16px}.row{gap:8px}.row time{font-size:10px}}
+@media(max-width:390px){nav{gap:10px;font-size:13px}.logo img{width:22px}.logo{font-size:16px}.row{gap:8px}.row time{font-size:10px}}
 
 .prose .quarto-figure-left img,.prose img[data-fig-align=left]{margin-inline:0 auto}
 .prose .quarto-figure-right img,.prose img[data-fig-align=right]{margin-inline:auto 0}
