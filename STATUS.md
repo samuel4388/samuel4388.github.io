@@ -3,7 +3,7 @@ status_schema: 2
 project_id: myblog
 operational_state: ACTIVE
 lifecycle_type: ONGOING
-updated_at: 2026-12-25
+updated_at: 2026-12-27
 ---
 
 # 사무엘의 수리 언어 블로그
@@ -13,6 +13,17 @@ updated_at: 2026-12-25
 The last published version is at [samuel4388.github.io](https://samuel4388.github.io/).
 The catalog covers nine original articles with their original dates and URLs.
 Five are filed under 수학, two under 언어 and two under 생각.
+
+## Local verification on 2026-12-27
+
+The running local site now uses the title mark and favicon from 88bd1aa.
+The two SVG files match that revision byte for byte. Isolated Chrome
+checks covered the animated mark, reduced motion, narrow screens and
+nested pages. The home palette is unchanged.
+
+Local integration and restore checks passed. This work did not run a
+public build, change tracked docs or publish the site. The comparison
+used the local 88bd1aa files. Live public deployment was not rechecked.
 
 ## Local name update on 2026-12-25
 
