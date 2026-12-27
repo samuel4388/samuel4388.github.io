@@ -24,6 +24,12 @@ left unchanged. Live public deployment was not rechecked.
 
 ## Local verification on 2026-12-27
 
+Safari reproduced an access error when opening local History. The
+updated client checks the destination and blocks redirects. Safari and
+Chrome both displayed the current list and fetched the archive after the
+local restart. Server access checks stayed in place. Backup verification
+remained current. No public build or tracked `docs/` changes were needed.
+
 The local launcher now embeds the blog favicon. Safari showed the icon
 on the home tab but kept the default compass on the existing favorite.
 The same static test page showed the icon over loopback HTTP and the
