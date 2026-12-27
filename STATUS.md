@@ -24,6 +24,12 @@ left unchanged. Live public deployment was not rechecked.
 
 ## Local verification on 2026-12-27
 
+The local launcher now embeds the blog favicon. Safari showed the icon
+on the home tab but kept the default compass on the existing favorite.
+The same static test page showed the icon over loopback HTTP and the
+compass when opened as a local file. No public build, tracked `docs/`
+update or deployment was performed for this check.
+
 The running local site now uses the title mark and favicon from 88bd1aa.
 The two SVG files match that revision byte for byte. Isolated Chrome
 checks covered the animated mark, reduced motion, narrow screens and
