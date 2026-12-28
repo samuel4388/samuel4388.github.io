@@ -14,6 +14,15 @@ The last published version is at [samuel4388.github.io](https://samuel4388.githu
 The catalog covers nine original articles with their original dates and URLs.
 Five are filed under 수학, two under 언어 and two under 생각.
 
+## Connected logo animation on 2026-12-28
+
+The header now traces Σ → С → S → س → स and returns to Σ in 12 seconds.
+The black speech bubble and ink blue stay fixed. Reduced motion keeps
+the static favicon. Two temporary builds and tracked `docs/` matched
+across 25 files. Only the mark and site version changed in the output.
+Chrome checked 12 pages at five widths and compared 310 animation samples
+with the selected design. Pages last served a0f54b8 at build time.
+
 ## Ink blue theme on 2026-12-28
 
 The public theme uses #315D9B for accents and all logo letters, #204372
