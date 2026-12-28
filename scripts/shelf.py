@@ -45,7 +45,7 @@ def home(posts, pages):
 <h1>{e(first)}<br> {e(rest)}</h1>
 <p class="blurb">수학과 언어를 공부하며 쓴 글</p>
 <a class="go" href="list.html">글 찾아보기<span class="arrow">↗</span></a></div>
-<figure class="cover"><img src="assets/ellipses.svg" alt="겹쳐 회전하는 잉크 블루 타원과 크기가 다른 붉은 원 두 개">
+<figure class="cover"><img src="assets/ellipses.svg" alt="겹쳐 회전하는 청회색 타원과 크기가 다른 적갈색 원 두 개">
 <figcaption><small>FIG. 01</small><small>타원의 회전과 평행이동</small></figcaption></figure></section>'''
     return art+f'''<div class="section flex between"><h2>최근 글<small>{len(posts):02}</small></h2>
 <a class="link" href="list.html">전체 글<span class="arrow">↗</span></a></div>'''+rows(posts, pages, False)

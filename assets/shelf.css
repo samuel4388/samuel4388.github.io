@@ -16,8 +16,8 @@ small,.mono,time{font:12px/1.5 var(--mono);letter-spacing:.015em}
 time,.muted{color:var(--mut)}
 
 .a{
-  --ink:#15171a;--paper:#fbfbf8;--mut:#59606b;
-  --ac:#315D9B;--ac-hover:#204372;--ac-muted:#5C708C;
+  --ink:#202936;--paper:#F7F6F2;--mut:#59606b;
+  --ac:#345577;--ac-hover:var(--ink);--ac-muted:#606B78;--point:#A76B5E;
   --ac-soft:color-mix(in srgb,var(--ac) 7%,var(--paper));
   --title:"Helvetica Neue","Apple SD Gothic Neo",sans-serif;
   accent-color:var(--ac)
@@ -28,11 +28,12 @@ header,nav,.flex,.meta,.row,.foot,.search{display:flex;align-items:center}
 header,.between,.foot{justify-content:space-between}
 header{height:86px;border-bottom:1px solid var(--ink)}
 nav{gap:32px;font-size:16px}
-nav a{color:var(--ac-muted)}
+nav a{color:var(--ink)}
 nav [aria-current]{color:var(--ac);font-weight:700;text-decoration:underline;text-underline-offset:7px}
-nav a:hover{color:var(--ac-hover)}
+nav a:hover,.logo:hover{text-decoration:underline;text-underline-offset:7px}
 
-.logo{display:flex;align-items:center;gap:10px;font:700 22px var(--title);letter-spacing:-.055em;color:var(--ac)}
+.logo,.logo:hover{color:var(--ac)}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px var(--title);letter-spacing:-.055em}
 .logo img{display:block;height:auto;flex:none;color-scheme:only light}
 nav svg{width:19px}
 
@@ -50,7 +51,7 @@ h2{font-size:clamp(24px,2.5vw,35px)}
 .cover{position:relative}
 .cover figcaption{display:flex;justify-content:space-between;color:var(--mut);margin-top:6px}
 
-.hero h1::after{content:".";color:var(--ac)}
+.hero h1::after{content:".";color:var(--point)}
 .a .kicker{font-weight:bold}
 .a .hero{padding-top:22px}
 .a .cover svg{overflow:visible}

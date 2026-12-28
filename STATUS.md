@@ -14,6 +14,15 @@ The last published version is at [samuel4388.github.io](https://samuel4388.githu
 The catalog covers nine original articles with their original dates and URLs.
 Five are filed under 수학, two under 언어 and two under 생각.
 
+## Blog palette on 2026-12-28
+
+The header uses blue for the logo and current menu, with navy for the
+other links and search icon. The cover pairs blue-gray curves with
+terracotta circles. The logo animation and article pages are unchanged
+in structure. Two temporary builds matched all 25 files in tracked
+`docs/`. Chrome checked 12 pages at five widths. Public deployment
+and Mac activation are pending at commit time.
+
 ## Connected logo animation on 2026-12-28
 
 The header now traces Σ → С → S → س → स and returns to Σ in 12 seconds.
