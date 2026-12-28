@@ -15,8 +15,8 @@
 }
 
 .problem {
-  background-color: #f0f8ff;
-  border-left: 5px solid #1e90ff;
+  background-color: var(--ac-soft);
+  border-left: 5px solid var(--ac);
   padding: 1em;
   margin-bottom: 1em;
   font-size: 1.1em;

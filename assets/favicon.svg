@@ -1,14 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
   <style>
     @media (prefers-color-scheme: dark) {
-      .bubble { stroke: #fff; }
-      .sigma { fill: #ff9070; }
+      .bubble { stroke: #fff; fill: #fbfbf8; }
     }
   </style>
   <path class="bubble" fill="none" stroke="#000" stroke-width="1.32" stroke-linejoin="round"
         d="M8 .85C12 .85 15.25 3.6 15.25 7.25S12 13.65 8 13.65
            Q6.83 13.65 5.74 13.33L1.9 15.15 2.53 11.47
            Q.75 9.78 .75 7.25C.75 3.6 4 .85 8 .85Z"/>
-  <path class="sigma" fill="#df371e"
+  <path class="sigma" fill="#315D9B"
         d="M5 4H11V5.5H7.32L9.36 7.46 7.26 9.5H11V11H5V9.65L7.28 7.48 5 5.34Z"/>
 </svg>

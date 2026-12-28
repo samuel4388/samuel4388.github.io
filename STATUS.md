@@ -14,6 +14,17 @@ The last published version is at [samuel4388.github.io](https://samuel4388.githu
 The catalog covers nine original articles with their original dates and URLs.
 Five are filed under 수학, two under 언어 and two under 생각.
 
+## Ink blue theme on 2026-12-28
+
+The public theme uses #315D9B for accents and all logo letters, #204372
+on hover and #5C708C for inactive controls. The two circles use #B85C56.
+The illustration geometry and animation timing are unchanged.
+
+Two isolated builds matched all 25 files in tracked `docs/`. Chrome checked
+12 pages at five widths, tag filtering, keyboard focus, reduced motion
+and both favicon color schemes. The last confirmed Pages build before
+this change was 732b847. The new deployment requires a separate live check.
+
 ## Public synchronization on 2026-12-28
 
 The editor now prepares updates from the public selection. It checks
